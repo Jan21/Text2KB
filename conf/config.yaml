@@ -1,0 +1,55 @@
+defaults: []
+
+stage: prepare
+source: input/source.md
+vault: text2kb_vault
+
+llm:
+  command: claude -p
+  limit: null
+  force: false
+  timeout: 900
+
+chunking:
+  max_chars: 6000
+  min_semantic_chars: 900
+  short_context_chars: 900
+  attach_parent_context: true
+  clean_toc_artifacts: true
+  semantic_split: true
+  repair_heading_paths: true
+  clean_output: true
+
+prompts:
+  extract: prompts/extract_chunk.md
+  merge: prompts/merge_concepts.md
+  organize: prompts/organize_wiki.md
+  render: prompts/render_wiki_page.md
+  infer_schema_batch: prompts/infer_schema_batch.md
+  merge_domain_schema: prompts/merge_domain_schema.md
+  extract_graph: prompts/extract_graph_chunk.md
+  merge_graph: prompts/merge_graph.md
+
+schema_inference:
+  mode: map_reduce
+  sampling:
+    mode: all
+    random_proportion: 1.0
+    seed: 42
+  chunk_preview_chars: 2500
+  batch_size: 12
+  include_skipped_chunks: false
+  base_schema_path: prompts/base_graph_schema.json
+
+graph_extraction:
+  require_schema_approval: true
+
+graph_merge:
+  use_llm: true
+
+query:
+  name: statements_without_proofs
+
+hydra:
+  job:
+    chdir: false

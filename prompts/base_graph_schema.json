@@ -1,0 +1,37 @@
+{
+  "node_types": [
+    {
+      "type": "Source",
+      "description": "A complete document, transcript, paper, book, episode, or other source."
+    },
+    {
+      "type": "Chunk",
+      "description": "A source-grounded text segment with stable chunk_id."
+    },
+    {
+      "type": "Entity",
+      "description": "A named or reusable thing mentioned in the source."
+    },
+    {
+      "type": "Claim",
+      "description": "An asserted statement, theorem-like statement, recommendation, or podcast claim."
+    },
+    {
+      "type": "Evidence",
+      "description": "A proof, quote, experiment, citation, example, or other support for a claim."
+    },
+    {
+      "type": "Topic",
+      "description": "A theme or subject grouping entities and claims."
+    }
+  ],
+  "relation_types": [
+    {"type": "MENTIONED_IN"},
+    {"type": "ABOUT"},
+    {"type": "SUPPORTS"},
+    {"type": "PROVES"},
+    {"type": "DEPENDS_ON"},
+    {"type": "USES"},
+    {"type": "DEFINES"}
+  ]
+}
